@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Todo List</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f1e6;
+    --ink: #21263b;
+    --ink-soft: #5c6178;
+    --ink-faint: #9a97a3;
+    --card: #fffdf8;
+    --line: #e3dccb;
+    --amber: #d9931f;
+    --amber-deep: #a96c12;
+    --sage: #6f8f6a;
+    --sage-soft: #e3ecdf;
+    --coral: #c75c44;
+    --coral-soft: #f4e2dc;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle, #00000009 1px, transparent 1px) 0 0/22px 22px,
+      var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 64px 20px;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 1180px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+    margin-bottom: 10px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.1;
+    margin: 0 0 28px;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin: 0 0 28px;
+  }
+
+  .subnav {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 26px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    background: var(--card);
+    width: fit-content;
+  }
+
+  .subnav-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .subnav-btn:hover { color: var(--ink); }
+
+  .subnav-btn.active {
+    background: var(--sage);
+    color: var(--paper);
+  }
+
+  .subpage { display: none; }
+  .subpage.active { display: block; }
+
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  #taskInput {
+    flex: 1;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  #taskInput::placeholder { color: var(--ink-faint); }
+
+  #taskInput:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px #d9931f22;
+  }
+
+  #addBtn {
+    height: 48px;
+    padding: 0 20px;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s, background 0.15s;
+  }
+
+  #addBtn:hover { background: #2c3252; }
+  #addBtn:active { transform: scale(0.96); }
+
+  .filters {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .filter-btn {
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn:hover { color: var(--ink); }
+
+  .filter-btn.active {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  ul#taskList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 9px;
+    align-items: start;
+  }
+
+  li.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 14px;
+    transition: border-color 0.15s, opacity 0.15s;
+  }
+
+  ul.checklist-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 9px;
+    align-items: start;
+  }
+
+  .checklist-section { margin-bottom: 22px; }
+  .checklist-section:last-child { margin-bottom: 0; }
+
+  .checklist-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 10px 2px;
+  }
+
+  .checklist-section-heading .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .checklist-section-heading.notdone .dot { background: var(--coral); }
+  .checklist-section-heading.done .dot { background: var(--sage); }
+
+  .checklist-section-count {
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  .checklist-section-empty {
+    font-size: 13px;
+    color: var(--ink-faint);
+    padding: 4px 2px 0;
+  }
+
+  ul.checklist-list li.task { cursor: default; }
+  ul.checklist-list .check { cursor: pointer; }
+
+  li.task.done {
+    border-color: var(--sage-soft);
+    background: #fdfcf8;
+  }
+
+  .check {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+    border-radius: 50%;
+    border: 1.8px solid var(--ink-faint);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.18s;
+  }
+
+  .check:hover { border-color: var(--sage); }
+
+  .check.done {
+    background: var(--sage);
+    border-color: var(--sage);
+    transform: rotate(-6deg);
+  }
+
+  .check svg {
+    width: 13px;
+    height: 13px;
+    display: none;
+  }
+
+  .check.done svg { display: block; }
+
+  .task-text {
+    flex: 1;
+    font-size: 14.5px;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+
+  .task-text.done {
+    color: var(--ink-faint);
+    text-decoration: line-through;
+    text-decoration-color: var(--sage);
+    text-decoration-thickness: 1.5px;
+  }
+
+  .del-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-faint);
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    border-radius: 7px;
+    transition: all 0.15s;
+  }
+
+  .del-btn:hover {
+    color: var(--coral);
+    background: var(--coral-soft);
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 48px 0;
+    border: 1.5px dashed var(--line);
+    border-radius: var(--radius);
+  }
+
+  .footer {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .clear-btn {
+    border: none;
+    background: none;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .clear-btn:hover { color: var(--coral); }
+
+  /* ---- page nav ---- */
+  .pagenav {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 26px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    background: var(--card);
+    width: fit-content;
+  }
+
+  .pagenav-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    padding: 7px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pagenav-btn:hover { color: var(--ink); }
+
+  .pagenav-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ---- dashboard ---- */
+  .ring-wrap {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 40px 48px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .ring {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    flex-shrink: 0;
+  }
+
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+  .ring-track { stroke: var(--coral-soft); }
+  .ring-progress {
+    stroke: var(--sage);
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.5s ease;
+  }
+
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-pct {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .ring-pct-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-top: 6px;
+  }
+
+  .ring-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  .legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .legend-dot.done { background: var(--sage); }
+  .legend-dot.pending { background: var(--coral); }
+
+  .legend-num {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .stat-card {
+    flex: 1;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 16px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 24px;
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-top: 4px;
+  }
+
+  .dash-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    height: 48px;
+    margin-top: 18px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .dash-cta:hover { border-color: var(--amber); color: var(--amber-deep); }
+
+  /* ---- quick add presets ---- */
+  .preset-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  #presetInput {
+    height: 48px;
+    padding: 0 16px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  #presetInput::placeholder { color: var(--ink-faint); }
+  #presetInput:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px #d9931f22;
+  }
+
+  #presetItemsInput {
+    min-height: 110px;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  #presetItemsInput::placeholder { color: var(--ink-faint); }
+  #presetItemsInput:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px #d9931f22;
+  }
+
+  #presetAddBtn {
+    align-self: flex-end;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s, background 0.15s;
+  }
+
+  #presetAddBtn:hover { background: #2c3252; }
+  #presetAddBtn:active { transform: scale(0.96); }
+
+  .preset-edit-items {
+    min-height: 90px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1.5px solid var(--amber);
+    background: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    outline: none;
+    resize: vertical;
+    width: 100%;
+  }
+
+  ul.preset-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 9px;
+    align-items: start;
+  }
+
+  li.preset {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 12px 12px 16px;
+    transition: border-color 0.15s;
+  }
+
+  li.preset:hover { border-color: var(--amber); }
+
+  .preset-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .preset-icon {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+  }
+
+  .preset-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: pointer;
+  }
+
+  .preset-text {
+    font-size: 14.5px;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+
+  .preset-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: var(--ink-faint);
+  }
+
+  .preset-toggle {
+    border: none;
+    background: transparent;
+    color: var(--ink-faint);
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    border-radius: 7px;
+    transition: transform 0.18s, color 0.15s;
+  }
+
+  .preset-toggle.open { transform: rotate(180deg); color: var(--amber-deep); }
+
+  .preset-items {
+    list-style: none;
+    margin: 10px 0 2px;
+    padding: 10px 0 0 18px;
+    border-top: 1.5px dashed var(--line);
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .preset-items.open { display: flex; }
+
+  .preset-item-row {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .preset-item-row::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    min-width: 5px;
+    border-radius: 50%;
+    background: var(--sage);
+    display: inline-block;
+  }
+
+  .task-edit-input {
+    flex: 1;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--amber);
+    background: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .preset-edit-input {
+    flex: 1;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1.5px solid var(--amber);
+    background: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    margin-bottom: 8px;
+  }
+
+  .preset-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .preset-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-faint);
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    border-radius: 7px;
+    transition: all 0.15s;
+  }
+
+  .preset-btn.use:hover { color: var(--sage); background: var(--sage-soft); }
+  .preset-btn.edit:hover { color: var(--amber-deep); background: #d9931f22; }
+  .preset-btn.del:hover { color: var(--coral); background: var(--coral-soft); }
+  .preset-btn.confirm:hover { color: var(--sage); background: var(--sage-soft); }
+
+  /* ---- sync / device code ---- */
+  .sync-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    cursor: pointer;
+    margin-bottom: 14px;
+    width: fit-content;
+    padding: 4px 10px 4px 8px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    transition: border-color 0.15s;
+  }
+
+  .sync-status:hover { border-color: var(--amber); color: var(--ink-soft); }
+
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+  }
+
+  .sync-dot.connected { background: var(--sage); }
+  .sync-dot.error { background: var(--coral); }
+  .sync-dot.syncing { background: var(--amber); animation: pulse 1s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: #21263baa;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 26px;
+  }
+
+  .modal-box h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    margin: 0 0 8px;
+  }
+
+  .modal-box p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin: 0 0 18px;
+  }
+
+  #deviceCodeInput {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14.5px;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    outline: none;
+    margin-bottom: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  #deviceCodeInput::placeholder { color: var(--ink-faint); }
+  #deviceCodeInput:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px #d9931f22;
+  }
+
+  .modal-error {
+    font-size: 12.5px;
+    color: var(--coral);
+    margin: -2px 0 10px;
+    display: none;
+  }
+
+  .modal-error.show { display: block; }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  #deviceCodeConfirm {
+    flex: 1;
+    height: 46px;
+    border-radius: 10px;
+    border: none;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.12s;
+  }
+
+  #deviceCodeConfirm:hover { background: #2c3252; }
+  #deviceCodeConfirm:active { transform: scale(0.97); }
+
+  #deviceCodeCancel {
+    height: 46px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    display: none;
+  }
+
+  .modal-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+</style>
+
+<!-- Firebase SDKs (compat build, works with plain <script> tags, no build step needed) -->
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
+
+</head>
+<body>
+  <!-- ===== Device code modal ===== -->
+  <div class="modal-overlay" id="deviceModalOverlay">
+    <div class="modal-box">
+      <h2 id="deviceModalTitle">Connect this device</h2>
+      <p id="deviceModalDesc">Enter a sync code. Use the same code on every device you want to share this list with — no account or login needed.</p>
+      <input id="deviceCodeInput" type="password" placeholder="e.g. my-family-list-2026" autocomplete="off" />
+      <div class="modal-error" id="deviceModalError">Please enter a code (letters, numbers, - and _ only).</div>
+      <div class="modal-actions">
+        <button id="deviceCodeCancel">Cancel</button>
+        <button id="deviceCodeConfirm">Connect</button>
+      </div>
+      <div class="modal-hint">Your code is just a shared folder name in the database — anyone with the same code can see and edit this list, so keep it reasonably unique.</div>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="eyebrow" id="eyebrow">Personal checklist</div>
+
+    <div class="sync-status" id="syncStatus" title="Click to change device code">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncLabel">Not connected</span>
+    </div>
+
+    <div class="pagenav">
+      <button class="pagenav-btn active" data-page="dashboard">Dashboard</button>
+      <button class="pagenav-btn" data-page="checklist">Checklist</button>
+      <button class="pagenav-btn" data-page="todo">Tasks</button>
+    </div>
+
+    <!-- ===== Page 1: Dashboard ===== -->
+    <div class="page active" id="page-dashboard">
+      <h1>Today's progress</h1>
+      <p class="subtitle">A quick look at how today is going.</p>
+
+      <div class="ring-wrap">
+        <div class="ring">
+          <svg viewBox="0 0 200 200">
+            <circle class="ring-track" cx="100" cy="100" r="84" fill="none" stroke-width="18"/>
+            <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="84" fill="none" stroke-width="18" stroke-dasharray="0 1000"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct" id="ringPct">0%</div>
+            <div class="ring-pct-label">completed</div>
+          </div>
+        </div>
+
+        <div class="ring-legend">
+          <div class="legend-item"><span class="legend-dot done"></span>Done <span class="legend-num" id="doneCount">0</span></div>
+          <div class="legend-item"><span class="legend-dot pending"></span>Not done <span class="legend-num" id="pendingCount">0</span></div>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-label">Total tasks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statDonePct">0%</div>
+          <div class="stat-label">Done</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statPendingPct">0%</div>
+          <div class="stat-label">Not done</div>
+        </div>
+      </div>
+
+      <button class="dash-cta" id="goToTodoBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Go to tasks
+      </button>
+    </div>
+
+    <!-- ===== Page: Checklist (tick-only, no editing) ===== -->
+    <div class="page" id="page-checklist">
+      <h1>Checklist</h1>
+
+      <div id="checklistEmptyState" class="empty" style="display:none;">No tasks yet — add some from the Tasks page</div>
+
+      <div id="checklistNotDoneSection" class="checklist-section">
+        <div class="checklist-section-heading notdone"><span class="dot"></span>Not done <span class="checklist-section-count" id="checklistNotDoneCount"></span></div>
+        <ul id="checklistNotDoneList" class="checklist-list"></ul>
+        <div id="checklistNotDoneEmpty" class="checklist-section-empty" style="display:none;">Nothing left — nice work</div>
+      </div>
+
+      <div id="checklistDoneSection" class="checklist-section">
+        <div class="checklist-section-heading done"><span class="dot"></span>Done <span class="checklist-section-count" id="checklistDoneCount"></span></div>
+        <ul id="checklistDoneList" class="checklist-list"></ul>
+      </div>
+    </div>
+
+    <!-- ===== Page 2: Tasks (Todo list + Quick Add, as two sub-tabs) ===== -->
+    <div class="page" id="page-todo">
+      <h1>Tasks</h1>
+
+      <div class="subnav">
+        <button class="subnav-btn active" data-subpage="list">Todo list</button>
+        <button class="subnav-btn" data-subpage="quickadd">Quick add</button>
+      </div>
+
+      <!-- Sub-page 1: Todo list -->
+      <div class="subpage active" id="subpage-list">
+        <div class="add-row">
+          <input id="taskInput" type="text" placeholder="Add a new task..." />
+          <button id="addBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add
+          </button>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">List</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="done">Done</button>
+        </div>
+
+        <ul id="taskList"></ul>
+        <div id="emptyState" class="empty" style="display:none;"></div>
+
+        <div class="footer">
+          <span id="counter"></span>
+          <button class="clear-btn" id="clearDoneBtn" style="display:none;">Clear completed</button>
+        </div>
+      </div>
+
+      <!-- Sub-page 2: Quick Add (presets) -->
+      <div class="subpage" id="subpage-quickadd">
+        <p class="subtitle">Save a preset once with all its items, then drop the whole group into your list with one tap. Presets stay saved.</p>
+
+        <div class="preset-form">
+          <input id="presetInput" type="text" placeholder="Preset name... e.g. English study day" />
+          <textarea id="presetItemsInput" placeholder="One item per line...&#10;Review vocabulary&#10;Listen to a podcast&#10;Write 5 sentences"></textarea>
+          <button id="presetAddBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Save preset
+          </button>
+        </div>
+
+        <ul id="presetList" class="preset-list"></ul>
+        <div id="presetEmptyState" class="empty" style="display:none;">No presets yet — save your first one above</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  /* ================================================================
+     FIREBASE SYNC
+     - No login/auth. The "device code" the user types is just used
+       as a path segment in the Realtime Database: devices/{code}/...
+     - Anyone who enters the same code shares the same data.
+     - Replace the placeholder values below with your real Firebase
+       config (from Firebase Console > Project settings > General >
+       Your apps > SDK setup and configuration).
+     ================================================================ */
+  const firebaseConfig = {
+    apiKey: "AIzaSyBGlstQ2upxbV5rPWPJNkVdP4r12Q7RF6E",
+    authDomain: "todo-list-app-d7811.firebaseapp.com",
+    databaseURL: "https://todo-list-app-d7811-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "todo-list-app-d7811",
+    storageBucket: "todo-list-app-d7811.firebasestorage.app",
+    messagingSenderId: "1029330858928",
+    appId: "1:1029330858928:web:989d9888f188e475295c75",
+    measurementId: "G-W6BY3Z1KF2"
+  };
+
+  const DEVICE_CODE_KEY = 'todo-list-device-code';
+  let deviceCode = localStorage.getItem(DEVICE_CODE_KEY) || '';
+  let fbApp = null;
+  let fbDb = null;
+  let fbRef = null;
+  let suppressNextRemoteWrite = false; // avoid feedback loop while we're the one writing
+  let firebaseReady = false;
+
+  const syncStatusEl = document.getElementById('syncStatus');
+  const syncDotEl = document.getElementById('syncDot');
+  const syncLabelEl = document.getElementById('syncLabel');
+  const deviceModalOverlay = document.getElementById('deviceModalOverlay');
+  const deviceCodeInput = document.getElementById('deviceCodeInput');
+  const deviceModalError = document.getElementById('deviceModalError');
+  const deviceCodeConfirm = document.getElementById('deviceCodeConfirm');
+  const deviceCodeCancel = document.getElementById('deviceCodeCancel');
+  const deviceModalTitle = document.getElementById('deviceModalTitle');
+  const deviceModalDesc = document.getElementById('deviceModalDesc');
+
+  function setSyncStatus(state, label) {
+    syncDotEl.className = 'sync-dot' + (state ? ' ' + state : '');
+    syncLabelEl.textContent = label;
+  }
+
+  function sanitizeCode(raw) {
+    return raw.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 60);
+  }
+
+  function openDeviceModal(isFirstTime) {
+    deviceCodeInput.value = isFirstTime ? '' : deviceCode;
+    deviceModalError.classList.remove('show');
+    deviceCodeCancel.style.display = isFirstTime ? 'none' : 'inline-block';
+    deviceModalTitle.textContent = isFirstTime ? 'Connect this device' : 'Change sync code';
+    deviceModalDesc.textContent = isFirstTime
+      ? 'Enter a sync code. Use the same code on every device you want to share this list with — no account or login needed.'
+      : 'Switching codes connects this device to a different shared list. Your current code is shown below.';
+    deviceModalOverlay.classList.add('open');
+    setTimeout(() => deviceCodeInput.focus(), 50);
+  }
+
+  function closeDeviceModal() {
+    deviceModalOverlay.classList.remove('open');
+  }
+
+  deviceCodeCancel.addEventListener('click', closeDeviceModal);
+  deviceCodeInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') deviceCodeConfirm.click();
+    if (e.key === 'Escape' && deviceCodeCancel.style.display !== 'none') closeDeviceModal();
+  });
+
+  deviceCodeConfirm.addEventListener('click', () => {
+    const clean = sanitizeCode(deviceCodeInput.value);
+    if (!clean) {
+      deviceModalError.classList.add('show');
+      return;
+    }
+    deviceModalError.classList.remove('show');
+    deviceCode = clean;
+    localStorage.setItem(DEVICE_CODE_KEY, deviceCode);
+    closeDeviceModal();
+    connectFirebase();
+  });
+
+  syncStatusEl.addEventListener('click', () => openDeviceModal(false));
+
+  function ensureFirebaseInit() {
+    if (fbApp) return true;
+    if (typeof firebase === 'undefined') {
+      setSyncStatus('error', 'Firebase SDK not loaded');
+      return false;
+    }
+    if (firebaseConfig.apiKey === 'YOUR_API_KEY') {
+      setSyncStatus('error', 'Firebase not configured yet');
+      return false;
+    }
+    try {
+      fbApp = firebase.initializeApp(firebaseConfig);
+      fbDb = firebase.database();
+      firebaseReady = true;
+      return true;
+    } catch (err) {
+      console.error('Firebase init failed:', err);
+      setSyncStatus('error', 'Connection failed');
+      return false;
+    }
+  }
+
+  function connectFirebase() {
+    if (!deviceCode) {
+      setSyncStatus(null, 'Not connected');
+      return;
+    }
+    if (!ensureFirebaseInit()) return;
+
+    setSyncStatus('syncing', 'Connecting…');
+
+    if (fbRef) fbRef.off(); // detach old listener if switching codes
+
+    fbRef = fbDb.ref('devices/' + deviceCode);
+
+    fbRef.on('value', (snapshot) => {
+      setSyncStatus('connected', 'Synced');
+      const data = snapshot.val();
+      if (!data) {
+        // nothing remote yet — push whatever we currently have locally
+        pushAllToFirebase();
+        return;
+      }
+      if (suppressNextRemoteWrite) {
+        suppressNextRemoteWrite = false;
+        return;
+      }
+      if (Array.isArray(data.tasks)) {
+        tasks = data.tasks.filter(Boolean);
+        nextId = tasks.reduce((max, t) => Math.max(max, t.id), 0) + 1;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      }
+      if (Array.isArray(data.presets)) {
+        presets = data.presets.filter(Boolean);
+        nextPresetId = presets.reduce((max, p) => Math.max(max, p.id), 0) + 1;
+        localStorage.setItem(PRESET_KEY, JSON.stringify(presets));
+      }
+      render();
+      renderPresets();
+    }, (err) => {
+      console.error('Firebase sync error:', err);
+      setSyncStatus('error', 'Sync error');
+    });
+  }
+
+  function pushAllToFirebase() {
+    if (!fbRef) return;
+    suppressNextRemoteWrite = true;
+    fbRef.set({ tasks, presets }).catch((err) => {
+      console.error('Firebase write failed:', err);
+      setSyncStatus('error', 'Write failed');
+    });
+  }
+
+  function pushTasksToFirebase() {
+    if (!fbRef) return;
+    suppressNextRemoteWrite = true;
+    fbRef.child('tasks').set(tasks).catch((err) => {
+      console.error('Firebase write failed:', err);
+      setSyncStatus('error', 'Write failed');
+    });
+  }
+
+  function pushPresetsToFirebase() {
+    if (!fbRef) return;
+    suppressNextRemoteWrite = true;
+    fbRef.child('presets').set(presets).catch((err) => {
+      console.error('Firebase write failed:', err);
+      setSyncStatus('error', 'Write failed');
+    });
+  }
+
+
+  const STORAGE_KEY = 'todo-list-items';
+  const DATE_KEY = 'todo-list-date';
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const storedDate = localStorage.getItem(DATE_KEY);
+  const today = todayStr();
+
+  if (storedDate !== today) {
+    // New day: keep every task, just reset them all back to "not done".
+    tasks = tasks.map(t => ({ ...t, done: false }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    localStorage.setItem(DATE_KEY, today);
+  }
+
+  let nextId = tasks.reduce((max, t) => Math.max(max, t.id), 0) + 1;
+  let currentFilter = 'all';
+  let editingTaskId = null;
+
+  const taskList = document.getElementById('taskList');
+  const taskInput = document.getElementById('taskInput');
+  const addBtn = document.getElementById('addBtn');
+  const emptyState = document.getElementById('emptyState');
+  const counter = document.getElementById('counter');
+  const clearDoneBtn = document.getElementById('clearDoneBtn');
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    pushTasksToFirebase();
+  }
+
+  function getFiltered() {
+    if (currentFilter === 'all') return tasks.filter(t => !t.done);
+    if (currentFilter === 'active') return tasks.filter(t => !t.done);
+    if (currentFilter === 'done') return tasks.filter(t => t.done);
+    return tasks;
+  }
+
+  const ringProgress = document.getElementById('ringProgress');
+  const ringPct = document.getElementById('ringPct');
+  const doneCountEl = document.getElementById('doneCount');
+  const pendingCountEl = document.getElementById('pendingCount');
+  const statTotal = document.getElementById('statTotal');
+  const statDonePct = document.getElementById('statDonePct');
+  const statPendingPct = document.getElementById('statPendingPct');
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 84;
+
+  function updateDashboard() {
+    const total = tasks.length;
+    const done = tasks.filter(t => t.done).length;
+    const pending = total - done;
+    const donePct = total ? Math.round((done / total) * 100) : 0;
+    const pendingPct = total ? 100 - donePct : 0;
+
+    const progressLength = total ? (donePct / 100) * RING_CIRCUMFERENCE : 0;
+    ringProgress.setAttribute('stroke-dasharray', `${progressLength} ${RING_CIRCUMFERENCE}`);
+
+    ringPct.textContent = `${donePct}%`;
+    doneCountEl.textContent = done;
+    pendingCountEl.textContent = pending;
+    statTotal.textContent = total;
+    statDonePct.textContent = `${donePct}%`;
+    statPendingPct.textContent = `${pendingPct}%`;
+  }
+
+  function buildTaskItem(task) {
+    const li = document.createElement('li');
+    li.className = 'task' + (task.done ? ' done' : '');
+
+    const check = document.createElement('button');
+    check.className = 'check' + (task.done ? ' done' : '');
+    check.setAttribute('aria-label', task.done ? 'Mark as not done' : 'Mark as done');
+    check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    check.onclick = () => {
+      task.done = !task.done;
+      save();
+      render();
+    };
+
+    li.appendChild(check);
+
+    if (editingTaskId === task.id) {
+      const input = document.createElement('input');
+      input.className = 'task-edit-input';
+      input.type = 'text';
+      input.value = task.text;
+
+      const commit = () => {
+        const val = input.value.trim();
+        if (val) task.text = val;
+        editingTaskId = null;
+        save();
+        render();
+      };
+      const cancel = () => { editingTaskId = null; render(); };
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') commit();
+        if (e.key === 'Escape') cancel();
+      });
+      input.addEventListener('blur', commit);
+
+      const confirmBtn = document.createElement('button');
+      confirmBtn.className = 'del-btn';
+      confirmBtn.setAttribute('aria-label', 'Save changes');
+      confirmBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      // use mousedown so it fires before the input's blur-triggered commit steals focus oddly
+      confirmBtn.onmousedown = (e) => { e.preventDefault(); commit(); };
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.className = 'del-btn';
+      cancelBtn.setAttribute('aria-label', 'Cancel edit');
+      cancelBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      cancelBtn.onmousedown = (e) => { e.preventDefault(); cancel(); };
+
+      li.appendChild(input);
+      li.appendChild(confirmBtn);
+      li.appendChild(cancelBtn);
+
+      setTimeout(() => { input.focus(); input.select(); }, 0);
+      return li;
+    }
+
+    const span = document.createElement('span');
+    span.className = 'task-text' + (task.done ? ' done' : '');
+    span.textContent = task.text;
+
+    const editBtn = document.createElement('button');
+    editBtn.className = 'del-btn';
+    editBtn.setAttribute('aria-label', 'Edit task');
+    editBtn.title = 'Edit';
+    editBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+    editBtn.onclick = () => { editingTaskId = task.id; render(); };
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'del-btn';
+    delBtn.setAttribute('aria-label', 'Delete task');
+    delBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+    delBtn.onclick = () => {
+      tasks = tasks.filter(t => t.id !== task.id);
+      save();
+      render();
+    };
+
+    li.appendChild(span);
+    li.appendChild(editBtn);
+    li.appendChild(delBtn);
+    return li;
+  }
+
+  const checklistEmptyState = document.getElementById('checklistEmptyState');
+  const checklistNotDoneList = document.getElementById('checklistNotDoneList');
+  const checklistDoneList = document.getElementById('checklistDoneList');
+  const checklistNotDoneEmpty = document.getElementById('checklistNotDoneEmpty');
+  const checklistNotDoneCount = document.getElementById('checklistNotDoneCount');
+  const checklistDoneCount = document.getElementById('checklistDoneCount');
+  const checklistDoneSection = document.getElementById('checklistDoneSection');
+
+  function buildChecklistItem(task) {
+    const li = document.createElement('li');
+    li.className = 'task' + (task.done ? ' done' : '');
+
+    const check = document.createElement('button');
+    check.className = 'check' + (task.done ? ' done' : '');
+    check.setAttribute('aria-label', task.done ? 'Mark as not done' : 'Mark as done');
+    check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    check.onclick = () => {
+      task.done = !task.done;
+      save();
+      render();
+    };
+    li.appendChild(check);
+
+    const span = document.createElement('span');
+    span.className = 'task-text' + (task.done ? ' done' : '');
+    span.textContent = task.text;
+    li.appendChild(span);
+
+    return li;
+  }
+
+  function renderChecklist() {
+    checklistNotDoneList.innerHTML = '';
+    checklistDoneList.innerHTML = '';
+
+    if (tasks.length === 0) {
+      checklistEmptyState.style.display = 'block';
+    } else {
+      checklistEmptyState.style.display = 'none';
+    }
+
+    const notDone = tasks.filter(t => !t.done);
+    const done = tasks.filter(t => t.done);
+
+    notDone.forEach(task => checklistNotDoneList.appendChild(buildChecklistItem(task)));
+    done.forEach(task => checklistDoneList.appendChild(buildChecklistItem(task)));
+
+    checklistNotDoneCount.textContent = notDone.length ? `(${notDone.length})` : '';
+    checklistDoneCount.textContent = done.length ? `(${done.length})` : '';
+
+    checklistNotDoneEmpty.style.display = (tasks.length > 0 && notDone.length === 0) ? 'block' : 'none';
+    checklistDoneSection.style.display = done.length > 0 ? 'block' : 'none';
+  }
+
+  function render() {
+    const filtered = getFiltered();
+    taskList.innerHTML = '';
+
+    if (filtered.length === 0) {
+      emptyState.style.display = 'block';
+      emptyState.textContent = tasks.length === 0
+        ? 'No tasks yet — add your first one above'
+        : 'No tasks in this view';
+    } else {
+      emptyState.style.display = 'none';
+    }
+
+    filtered.forEach(task => taskList.appendChild(buildTaskItem(task)));
+
+    const doneCount = tasks.filter(t => t.done).length;
+    counter.textContent = tasks.length
+      ? `${doneCount} / ${tasks.length} done`
+      : '';
+    clearDoneBtn.style.display = doneCount > 0 ? 'inline' : 'none';
+
+    updateDashboard();
+    renderChecklist();
+  }
+
+  function addTask() {
+    const text = taskInput.value.trim();
+    if (!text) return;
+    tasks.push({ id: nextId++, text, done: false });
+    taskInput.value = '';
+    save();
+    render();
+    taskInput.focus();
+  }
+
+  addBtn.addEventListener('click', addTask);
+  taskInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addTask();
+  });
+
+  function setFilter(filter) {
+    currentFilter = filter;
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === filter);
+    });
+    render();
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+  });
+
+  clearDoneBtn.addEventListener('click', () => {
+    tasks = tasks.filter(t => !t.done);
+    save();
+    render();
+  });
+
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(`page-${page}`).classList.add('active');
+    document.querySelectorAll('.pagenav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.page === page);
+    });
+  }
+
+  document.querySelectorAll('.pagenav-btn').forEach(btn => {
+    btn.addEventListener('click', () => showPage(btn.dataset.page));
+  });
+
+  document.getElementById('goToTodoBtn').addEventListener('click', () => showPage('todo'));
+
+  function showSubpage(sub) {
+    document.querySelectorAll('.subpage').forEach(p => p.classList.remove('active'));
+    document.getElementById(`subpage-${sub}`).classList.add('active');
+    document.querySelectorAll('.subnav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.subpage === sub);
+    });
+  }
+
+  document.querySelectorAll('.subnav-btn').forEach(btn => {
+    btn.addEventListener('click', () => showSubpage(btn.dataset.subpage));
+  });
+
+  /* ---- quick add presets (persist forever, no daily reset) ---- */
+  const PRESET_KEY = 'todo-list-presets';
+  let presets = JSON.parse(localStorage.getItem(PRESET_KEY) || '[]');
+
+  // migrate old single-item presets ({id, title}) to new shape ({id, title, items: []})
+  presets = presets.map(p => {
+    if (Array.isArray(p.items)) return p;
+    return { id: p.id, title: p.title, items: [p.title] };
+  });
+
+  let nextPresetId = presets.reduce((max, p) => Math.max(max, p.id), 0) + 1;
+  let editingPresetId = null;
+  let openPresetId = null;
+
+  const presetList = document.getElementById('presetList');
+  const presetInput = document.getElementById('presetInput');
+  const presetItemsInput = document.getElementById('presetItemsInput');
+  const presetAddBtn = document.getElementById('presetAddBtn');
+  const presetEmptyState = document.getElementById('presetEmptyState');
+
+  function savePresets() {
+    localStorage.setItem(PRESET_KEY, JSON.stringify(presets));
+    pushPresetsToFirebase();
+  }
+
+  function parseItemsText(text) {
+    return text.split('\n').map(s => s.trim()).filter(Boolean);
+  }
+
+  function renderPresets() {
+    presetList.innerHTML = '';
+    presetEmptyState.style.display = presets.length === 0 ? 'block' : 'none';
+
+    presets.forEach(preset => {
+      const li = document.createElement('li');
+      li.className = 'preset';
+
+      if (editingPresetId === preset.id) {
+        const input = document.createElement('input');
+        input.className = 'preset-edit-input';
+        input.type = 'text';
+        input.value = preset.title;
+
+        const itemsArea = document.createElement('textarea');
+        itemsArea.className = 'preset-edit-items';
+        itemsArea.value = preset.items.join('\n');
+
+        const confirmBtn = document.createElement('button');
+        confirmBtn.className = 'preset-btn confirm';
+        confirmBtn.setAttribute('aria-label', 'Save changes');
+        confirmBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.className = 'preset-btn del';
+        cancelBtn.setAttribute('aria-label', 'Cancel edit');
+        cancelBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+        const commit = () => {
+          const val = input.value.trim();
+          const items = parseItemsText(itemsArea.value);
+          if (val) preset.title = val;
+          if (items.length) preset.items = items;
+          editingPresetId = null;
+          savePresets();
+          renderPresets();
+        };
+
+        confirmBtn.onclick = commit;
+        cancelBtn.onclick = () => { editingPresetId = null; renderPresets(); };
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { editingPresetId = null; renderPresets(); }
+        });
+
+        const actions = document.createElement('div');
+        actions.className = 'preset-actions';
+        actions.appendChild(confirmBtn);
+        actions.appendChild(cancelBtn);
+
+        const row = document.createElement('div');
+        row.className = 'preset-row';
+        row.appendChild(input);
+        row.appendChild(actions);
+
+        li.appendChild(row);
+        li.appendChild(itemsArea);
+        presetList.appendChild(li);
+        input.focus();
+        input.select();
+        return;
+      }
+
+      const isOpen = openPresetId === preset.id;
+
+      const row = document.createElement('div');
+      row.className = 'preset-row';
+
+      const dot = document.createElement('span');
+      dot.className = 'preset-icon';
+
+      const main = document.createElement('div');
+      main.className = 'preset-main';
+      main.onclick = () => {
+        openPresetId = isOpen ? null : preset.id;
+        renderPresets();
+      };
+
+      const span = document.createElement('span');
+      span.className = 'preset-text';
+      span.textContent = preset.title;
+
+      const count = document.createElement('span');
+      count.className = 'preset-count';
+      count.textContent = `${preset.items.length} item${preset.items.length === 1 ? '' : 's'}`;
+
+      main.appendChild(span);
+      main.appendChild(count);
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.className = 'preset-toggle' + (isOpen ? ' open' : '');
+      toggleBtn.setAttribute('aria-label', isOpen ? 'Collapse items' : 'Expand items');
+      toggleBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+      toggleBtn.onclick = () => {
+        openPresetId = isOpen ? null : preset.id;
+        renderPresets();
+      };
+
+      const useBtn = document.createElement('button');
+      useBtn.className = 'preset-btn use';
+      useBtn.setAttribute('aria-label', 'Add all items to tasks');
+      useBtn.title = 'Add all items to tasks';
+      useBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+      useBtn.onclick = () => {
+        preset.items.forEach(itemText => {
+          tasks.push({ id: nextId++, text: itemText, done: false });
+        });
+        save();
+        render();
+        showPage('todo');
+      };
+
+      const editBtn = document.createElement('button');
+      editBtn.className = 'preset-btn edit';
+      editBtn.setAttribute('aria-label', 'Edit preset');
+      editBtn.title = 'Edit';
+      editBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+      editBtn.onclick = () => { editingPresetId = preset.id; renderPresets(); };
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'preset-btn del';
+      delBtn.setAttribute('aria-label', 'Delete preset');
+      delBtn.title = 'Delete';
+      delBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+      delBtn.onclick = () => {
+        presets = presets.filter(p => p.id !== preset.id);
+        savePresets();
+        renderPresets();
+      };
+
+      const actions = document.createElement('div');
+      actions.className = 'preset-actions';
+      actions.appendChild(useBtn);
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+
+      row.appendChild(dot);
+      row.appendChild(main);
+      row.appendChild(toggleBtn);
+      row.appendChild(actions);
+      li.appendChild(row);
+
+      const itemsUl = document.createElement('ul');
+      itemsUl.className = 'preset-items' + (isOpen ? ' open' : '');
+      preset.items.forEach(itemText => {
+        const itemLi = document.createElement('li');
+        itemLi.className = 'preset-item-row';
+        itemLi.textContent = itemText;
+        itemsUl.appendChild(itemLi);
+      });
+      li.appendChild(itemsUl);
+
+      presetList.appendChild(li);
+    });
+  }
+
+  function addPreset() {
+    const title = presetInput.value.trim();
+    const items = parseItemsText(presetItemsInput.value);
+    if (!title || items.length === 0) return;
+    presets.push({ id: nextPresetId++, title, items });
+    presetInput.value = '';
+    presetItemsInput.value = '';
+    savePresets();
+    renderPresets();
+    presetInput.focus();
+  }
+
+  presetAddBtn.addEventListener('click', addPreset);
+  presetInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); presetItemsInput.focus(); }
+  });
+
+  renderPresets();
+
+  render();
+  document.getElementById('eyebrow').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+  /* ---- kick off sync on load ---- */
+  if (deviceCode) {
+    connectFirebase();
+  } else {
+    setSyncStatus(null, 'Not connected');
+    openDeviceModal(true);
+  }
+</script>
+</body>
+</html>
